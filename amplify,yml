@@ -1,9 +1,11 @@
+
 version: 1
 frontend:
   phases:
     build:
-      commands: []
+      commands:
+        - echo "StudyPulse HTML website is ready"
   artifacts:
     baseDirectory: /
     files:
-      - '**/*'
+      - index.html
