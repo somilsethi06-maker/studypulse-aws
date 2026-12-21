@@ -6,6 +6,6 @@ frontend:
       commands:
         - echo "StudyPulse HTML website is ready"
   artifacts:
-    baseDirectory: /
+    baseDirectory: .
     files:
       - index.html
