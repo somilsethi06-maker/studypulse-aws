@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyPulse | Surviving the Daily Grind</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 650px;
+      background: rgba(30, 41, 59, 0.95);
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 36px 28px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #38bdf822;
+      color: #38bdf8;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      letter-spacing: 0.5px;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      margin-bottom: 8px;
+      color: #ffffff;
+    }
+
+    .subtitle {
+      color: #94a3b8;
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+
+    .filter-btn {
+      background: #0f172a;
+      color: #cbd5e1;
+      border: 1px solid #334155;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: #38bdf8;
+      color: #0f172a;
+      border-color: #38bdf8;
+      font-weight: 600;
+    }
+
+    .quote-box {
+      background: #0f172a;
+      border-left: 4px solid #38bdf8;
+      border-radius: 10px;
+      padding: 24px;
+      margin-bottom: 20px;
+      text-align: left;
+    }
+
+    .quote-text {
+      font-size: 1.2rem;
+      line-height: 1.6;
+      color: #f1f5f9;
+      margin-bottom: 14px;
+      font-style: italic;
+    }
+
+    .challenge-tag {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      color: #38bdf8;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      margin-bottom: 6px;
+    }
+
+    .survival-tip {
+      background: #1e293b;
+      padding: 14px 16px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      color: #e2e8f0;
+      line-height: 1.5;
+    }
+
+    .survival-tip strong {
+      color: #34d399;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 24px;
+    }
+
+    .btn-primary {
+      background: #38bdf8;
+      color: #0f172a;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: #7dd3fc;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: #cbd5e1;
+      border: 1px solid #475569;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-secondary:hover {
+      border-color: #cbd5e1;
+      color: #ffffff;
+    }
+
+    footer {
+      margin-top: 24px;
+      font-size: 0.8rem;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <span class="badge">DAILY STUDENT SURVIVAL GUIDE</span>
+    <h1>StudyPulse</h1>
+    <p class="subtitle">Real talk for tough study days and practical ways to push through them.</p>
+
+    <div class="filters">
+      <button class="filter-btn active" onclick="setCategory('All', this)">All Challenges</button>
+      <button class="filter-btn" onclick="setCategory('Focus', this)">Zero Focus</button>
+      <button class="filter-btn" onclick="setCategory('Exams', this)">Exam Stress</button>
+      <button class="filter-btn" onclick="setCategory('Burnout', this)">Burnout</button>
+      <button class="filter-btn" onclick="setCategory('Consistency', this)">Procrastination</button>
+    </div>
+
+    <div class="quote-box">
+      <div class="challenge-tag" id="categoryLabel">CHALLENGE: CONSISTENCY</div>
+      <p class="quote-text" id="quoteText">"You don't have to finish the whole syllabus tonight. You just have to survive the next 25 minutes without quitting."</p>
+      <div class="survival-tip" id="tipText">
+        <strong>How to Survive It:</strong> Set a 25-minute timer, put your phone in another room, and promise yourself you can stop once the timer rings. Starting is 80% of the battle.
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn-primary" onclick="newQuote()">Next Survival Quote</button>
+      <button class="btn-secondary" id="copyBtn" onclick="copyQuote()">Copy Quote</button>
+    </div>
+
+    <footer>Built & Hosted on AWS Amplify</footer>
+  </div>
+
+  <script>
+    const quotes = [
+      {
+        category: "Consistency",
+        quote: "You don't have to finish the whole syllabus tonight. You just have to survive the next 25 minutes without quitting.",
+        tip: "Set a 25-minute timer, put your phone in another room, and promise yourself you can stop once the timer rings. Starting is 80% of the battle."
+      },
+      {
+        category: "Focus",
+        quote: "Your brain isn't broken—it's just overloaded with tabs. Close the noise before you open the textbook.",
+        tip: "Write down every random thought distracting you on a blank sheet of paper so your brain feels safe letting go of it for an hour."
+      },
+      {
+        category: "Exams",
+        quote: "Exam panic comes from staring at the mountain. Confidence comes from solving just one past question.",
+        tip: "Stop re-reading notes passively. Close the book and write down everything you remember about one topic on a blank page."
+      },
+      {
+        category: "Burnout",
+        quote: "Studying while exhausted is like driving with an empty tank—you burn the engine and go nowhere.",
+        tip: "Take a real 15-minute break away from screens. Drink water, stretch, or step outside before trying another chapter."
+      },
+      {
+        category: "Consistency",
+        quote: "A messy 30-minute study session beats a 'perfect' 4-hour plan you never actually start.",
+        tip: "Pick the easiest 10-minute task on your list right now just to build momentum."
+      },
+      {
+        category: "Exams",
+        quote: "You won't remember every single word, and you don't need to. Master the core concepts that carry the most weight.",
+        tip: "Use the 80/20 rule: identify the top 3 recurring topics in past papers and master those before touching minor details."
+      },
+      {
+        category: "Focus",
+        quote: "Motivation shows up after you start, rarely before. Don't wait to 'feel ready' to open your notes.",
+        tip: "Use the 5-Minute Rule: tell yourself you only have to study for 5 minutes. If you still want to quit after 5 minutes, you have permission to stop."
+      },
+      {
+        category: "Burnout",
+        quote: "Falling behind one day does not ruin your semester. Giving up for the rest of the week does.",
+        tip: "Forgive yesterday's missed goals, cross them off, and build a realistic mini-plan strictly for today."
+      }
+    ];
+
+    let currentCategory = "All";
+    let currentIndex = 0;
+
+    function setCategory(category, btnElement) {
+      currentCategory = category;
+      document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+      btnElement.classList.add('active');
+      newQuote();
+    }
+
+    function newQuote() {
+      const filtered = currentCategory === "All"
+        ? quotes
+        : quotes.filter(q => q.category === currentCategory);
+
+      let randomIndex = Math.floor(Math.random() * filtered.length);
+      if (filtered.length > 1 && randomIndex === currentIndex) {
+        randomIndex = (randomIndex + 1) % filtered.length;
+      }
+      currentIndex = randomIndex;
+
+      const selected = filtered[randomIndex];
+      document.getElementById('categoryLabel').innerText = `CHALLENGE: ${selected.category.toUpperCase()}`;
+      document.getElementById('quoteText').innerText = `"${selected.quote}"`;
+      document.getElementById('tipText').innerHTML = `<strong>How to Survive It:</strong> ${selected.tip}`;
+      document.getElementById('copyBtn').innerText = "Copy Quote";
+    }
+
+    function copyQuote() {
+      const quote = document.getElementById('quoteText').innerText;
+      const tip = document.getElementById('tipText').innerText;
+      navigator.clipboard.writeText(`${quote}\n${tip}`);
+      document.getElementById('copyBtn').innerText = "Copied!";
+    }
+  </script>
+
+</body>
+</html>
